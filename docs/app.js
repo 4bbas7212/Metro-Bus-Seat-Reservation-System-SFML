@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'metroBusData_v1';
-  const SESSION_KEY = 'metroBusSession_v1';
+  const STORAGE_KEY = 'metroBusData_v2';
+  const SESSION_KEY = 'metroBusSession_v2';
   const ROWS = 10;
   const COLS = 4;
   const MAX_ROUTES = 10;
@@ -74,8 +74,7 @@
       users: [
         { passengerId: 1001, name: 'Ali Khan', username: 'ali', password: '104-115-112-56-57-58-', cnic: '0000000000001', category: 'Student' },
         { passengerId: 1002, name: 'Sara Ahmed', username: 'sara', password: '122-104-121-104-56-57-58-', cnic: '0000000000002', category: 'Standard' },
-        { passengerId: 1003, name: 'Demo User', username: 'demo', password: '107-108-116-118-56-57-58-', cnic: '0000000000003', category: 'Student' },
-        { passengerId: 1004, name: 'rehan', username: 'rehan', password: '121-108-111-104-117-56-57-58-', cnic: '3333333333333', category: 'Student' },
+        { passengerId: 1004, name: 'Hamza Tariq', username: 'hamza', password: '111-104-116-129-104-56-57-58-', cnic: '3333333333333', category: 'Student' },
         { passengerId: 1005, name: 'ali', username: 'ali123', password: '56-57-58-', cnic: '4444444444444', category: 'Standard' },
         { passengerId: 1006, name: 'user', username: 'user123', password: '124-122-108-121-56-57-58-', cnic: '3333333333333', category: 'Student' },
         { passengerId: 1007, name: 'user', username: 'user321', password: '56-57-58-', cnic: '2222222222222', category: 'Standard' }
@@ -288,14 +287,6 @@
     '</div><div class="topbar-stripe"></div></header>';
   }
 
-  function footerHtml() {
-    return '<footer class="app-footer">' +
-      '<span>Metro Bus Seat Reservation System &mdash; browser demo</span>' +
-      '<a class="link-btn" href="https://github.com/4bbas7212/Metro-Bus-Seat-Reservation-System-SFML" target="_blank" rel="noopener">Source on GitHub</a>' +
-      '<button type="button" class="link-btn" data-action="reset-demo">Reset demo data</button>' +
-    '</footer>';
-  }
-
   // ---------- MAIN ----------
 
   function mainHtml() {
@@ -327,11 +318,6 @@
           '<button type="button" class="btn btn-secondary btn-lg btn-block" data-action="exit">Exit</button>' +
         '</div>' +
         '<div class="alert-slot mt">' + alertHtml() + '</div>' +
-        '<div class="demo-hint">' +
-          '<div class="demo-title">Demo Accounts</div>' +
-          '<div>Passenger: <code>ali</code> / <code>ali123</code> (Student)</div>' +
-          '<div>Admin: <code>admin</code> / <code>admin123</code></div>' +
-        '</div>' +
       '</section>' +
     '</div>';
   }
@@ -358,7 +344,7 @@
       : (isAdmin ? 'Authorized fleet and route management access.' : 'Access your bookings, seat maps, and e-tickets.');
     let fields = '';
     if (isReg) {
-      fields += inputField('Full Name', 'auth.name', auth.name, 'e.g. Muhammad Rehan', { maxlength: 60 });
+      fields += inputField('Full Name', 'auth.name', auth.name, 'Enter full name', { maxlength: 60 });
       fields += inputField('Username', 'auth.user', auth.user, 'Enter username', { maxlength: 20 });
       fields += inputField('Password', 'auth.pass', auth.pass, 'Minimum 3 characters', { type: 'password' });
       fields += '<div class="field-row">' +
@@ -380,8 +366,6 @@
     if (isReg) {
       links += '<button type="button" class="btn btn-secondary btn-block" data-action="open-login" data-admin="0">Back to Sign In</button>';
     }
-    const hint = isAdmin ? 'Demo admin: admin / admin123'
-      : (isReg ? 'All fields are required. CNIC must be 13 digits.' : 'Demo passenger: ali / ali123');
     return '<div class="auth-wrap"><section class="card auth-card">' +
       '<div class="stripe"></div>' +
       '<span class="pill ' + badgeCls + '">' + badge + '</span>' +
@@ -392,7 +376,6 @@
       '</form>' +
       (links ? '<div class="auth-links">' + links + '</div>' : '') +
       '<div class="alert-slot centered">' + alertHtml() + '</div>' +
-      '<p class="auth-hint">' + hint + '</p>' +
     '</section></div>';
   }
 
@@ -588,7 +571,7 @@
     '<section class="card list-card">' +
       '<div class="search-row">' +
         '<label class="field inline-field"><span>Search by Name / Ticket #</span>' +
-          '<input type="text" data-bind="history.searchQuery" data-live="1" value="' + esc(q) + '" placeholder="e.g. Ali or 5001" autocomplete="off" spellcheck="false" /></label>' +
+          '<input type="text" data-bind="history.searchQuery" data-live="1" value="' + esc(q) + '" placeholder="Name or ticket #" autocomplete="off" spellcheck="false" /></label>' +
         '<button type="button" class="btn btn-secondary" data-action="clear-search"' + (q ? '' : ' disabled') + '>Clear</button>' +
       '</div>' +
       '<div class="ticket-list">' + (rows || '<div class="empty-msg">' + emptyMsg + '</div>') + '</div>' +
@@ -644,7 +627,7 @@
     return '<section class="card list-card">' +
       '<div class="search-row">' +
         '<label class="field inline-field"><span>Search Passenger by Name:</span>' +
-          '<input type="text" data-bind="admin.searchQuery" data-live="1" value="' + esc(admin.searchQuery) + '" placeholder="e.g. Rehan" autocomplete="off" spellcheck="false" /></label>' +
+          '<input type="text" data-bind="admin.searchQuery" data-live="1" value="' + esc(admin.searchQuery) + '" placeholder="Search by name" autocomplete="off" spellcheck="false" /></label>' +
         '<span class="pill pill-slate">' + total + ' ' + (total === 1 ? 'MATCH' : 'MATCHES') + '</span>' +
       '</div>' +
       (total === 0 ? '<div class="empty-msg">' + empty + '</div>' :
@@ -745,7 +728,7 @@
   }
 
   function render() {
-    root.innerHTML = headerHtml() + '<main class="container">' + screenHtml() + footerHtml() + '</main>';
+    root.innerHTML = headerHtml() + '<main class="container">' + screenHtml() + '</main>';
     saveSessionState();
     if (app.focusBind) {
       const sel = '[data-bind="' + app.focusBind + '"]';
@@ -1383,16 +1366,6 @@
       case 'admin-next':
         adminPage(1);
         break;
-      case 'reset-demo': {
-        if (window.confirm('Reset all demo data (accounts, routes, seats and bookings) to the original sample?')) {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(SESSION_KEY);
-          } catch (err) { /* ignore */ }
-          window.location.reload();
-        }
-        break;
-      }
       default:
         break;
     }
