@@ -1,0 +1,32 @@
+# Visual Studio / MSBuild build artifacts
+.vs/
+x64/
+Debug/
+Release/
+ipch/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.ipdb
+*.iobj
+*.tlog
+*.log
+*.recipe
+*.lastbuildstate
+
+# Nested build artifact folder inside the project
+Project1/Project1/
+
+# Archives and duplicate nested copy of the project
+Project1.zip
+MetroBus_VS_Project/
+
+# Member guides (not part of the public repository)
+Member_Guides/

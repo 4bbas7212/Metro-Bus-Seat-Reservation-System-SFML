@@ -1,0 +1,5 @@
+1|Saddar|Pak Secretariat|08:00|MB-101|40|30
+2|Pak Secretariat|Saddar|09:00|MB-102|40|30
+3|Saddar|Faizabad|10:30|MB-103|40|25
+4|Faizabad|Saddar|12:00|MB-104|40|25
+5|Saddar|Pak Secretariat|17:00|MB-105|40|30
