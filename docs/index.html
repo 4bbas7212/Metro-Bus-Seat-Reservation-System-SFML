@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Bus Seat Reservation System | C++ &amp; SFML</title>
+  <meta name="description" content="A C++14 / SFML 2.x desktop application for reserving intercity metro bus seats — passenger accounts, live seat maps, fare calculation, tickets, booking history and an admin dashboard." />
+  <link rel="icon" type="image/png" href="assets/metro_logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/metro_logo.png" alt="Metro Bus logo" width="40" height="40" />
+        <span>Metro&nbsp;Bus <strong>Reservation</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#run">How to Run</a>
+        <a href="#team">Team</a>
+        <a class="btn btn-small" href="https://github.com/4bbas7212/Metro-Bus-Seat-Reservation-System-SFML" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill">CS111L · Programming Fundamentals Lab Project</span>
+          <h1>Metro Bus <span class="accent">Seat Reservation</span> System</h1>
+          <p class="lead">
+            A desktop application built with <strong>C++14</strong> and <strong>SFML 2.x</strong> for booking
+            intercity metro bus seats — complete with passenger accounts, a live seat map, fare calculation
+            with student discounts, printable tickets, booking history and an admin dashboard.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="https://github.com/4bbas7212/Metro-Bus-Seat-Reservation-System-SFML" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-ghost" href="#run">How to Build &amp; Run</a>
+          </div>
+          <ul class="tech-list" aria-label="Technologies used">
+            <li>C++14</li>
+            <li>SFML 2.x</li>
+            <li>File-based storage</li>
+            <li>Visual Studio</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="glow"></div>
+          <img class="hero-bus" src="assets/bus.png" alt="" width="720" height="720" />
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats">
+          <div class="stat"><span class="stat-num">5</span><span class="stat-label">Metro routes</span></div>
+          <div class="stat"><span class="stat-num">40</span><span class="stat-label">Seats per bus</span></div>
+          <div class="stat"><span class="stat-num">20%</span><span class="stat-label">Student discount</span></div>
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">Core modules</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <div class="container">
+        <p class="eyebrow">What it does</p>
+        <h2>Everything a passenger and admin needs</h2>
+        <div class="cards">
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔐</div>
+            <h3>Passenger Accounts</h3>
+            <p>Sign up and log in with hashed passwords. Passenger profiles store a name, CNIC and category (Student or Standard).</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🗺️</div>
+            <h3>Routes &amp; Fares</h3>
+            <p>Browse available metro routes with departure city, destination, timing, bus number, capacity and per-seat fare.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">💺</div>
+            <h3>Interactive Seat Map</h3>
+            <p>A visual 40-seat layout for each bus shows free and booked seats at a glance and lets passengers pick their seats.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🎫</div>
+            <h3>Tickets &amp; Discounts</h3>
+            <p>Instant ticket generation with seat labels and total fare. Student passengers automatically receive a 20% discount.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🛠️</div>
+            <h3>Admin Dashboard</h3>
+            <p>Administrators can manage routes, view all reservations and cancel bookings, freeing the seats again.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🕘</div>
+            <h3>Booking History &amp; Files</h3>
+            <p>Every passenger can review their past tickets. Data is persisted between runs in simple pipe-delimited text files.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section id="preview" class="section section-alt">
+      <div class="container preview-grid">
+        <div>
+          <p class="eyebrow">Preview</p>
+          <h2>Red Line, ready for boarding</h2>
+          <p class="muted">
+            The interface uses SFML graphics and <code>arial.ttf</code> to draw a clean, dark-themed UI with route
+            banners, seat buttons, dialogs and live status messages — no external GUI toolkit required.
+          </p>
+          <ul class="check-list">
+            <li>Custom drawn buttons, input fields and cards</li>
+            <li>Color-coded seat states: free vs. booked</li>
+            <li>Live validation and confirmation prompts</li>
+          </ul>
+        </div>
+        <figure class="banner-frame">
+          <img src="assets/bus_banner.png" alt="In-app banner reading RED LINE METRO BUS" width="968" height="208" loading="lazy" />
+          <figcaption>In-app route banner rendered by the SFML UI</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- HOW TO RUN -->
+    <section id="run" class="section">
+      <div class="container">
+        <p class="eyebrow">Getting started</p>
+        <h2>Build &amp; run locally</h2>
+
+        <div class="run-grid">
+          <div class="panel">
+            <h3>Requirements</h3>
+            <ul class="check-list">
+              <li>Windows with Visual Studio (project files included) <em>or</em> MinGW / g++ with SFML 2.x</li>
+              <li>The bundled <code>sfml/</code> folder (headers + libraries) is already in the repository</li>
+            </ul>
+
+            <h3 style="margin-top:1.6rem">Compile from a terminal</h3>
+            <pre><code>g++ -std=c++14 -Wall -Wextra main.cpp auth.cpp \
+    seatmap.cpp admin_ticket.cpp history.cpp \
+    -o metro_bus -lsfml-graphics -lsfml-window -lsfml-system</code></pre>
+
+            <h3 style="margin-top:1.6rem">Visual Studio</h3>
+            <p class="muted">Open <code>Project1.slnx</code>, choose <code>x64</code>, then build &amp; run <code>Project1</code>. Keep the data files and <code>arial.ttf</code> next to the executable.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Test accounts</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Passenger (Student, 20% off)</td><td><code>ali</code></td><td><code>ali123</code></td></tr>
+                  <tr><td>Passenger (Standard)</td><td><code>sara</code></td><td><code>sara123</code></td></tr>
+                  <tr><td>Passenger (Student, 20% off)</td><td><code>demo</code></td><td><code>demo123</code></td></tr>
+                  <tr><td>Admin</td><td><code>admin</code></td><td><code>admin123</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">These are dummy accounts created for testing only.</p>
+
+            <h3 style="margin-top:1.6rem">Data files</h3>
+            <ul class="file-list">
+              <li><code>passengers.txt</code><span>Registered passengers &amp; password hashes</span></li>
+              <li><code>routes.txt</code><span>Metro routes, timings, buses &amp; fares</span></li>
+              <li><code>seats.txt</code><span>Seat state grids for every route</span></li>
+              <li><code>bookings.txt</code><span>Tickets, seat labels, status &amp; date</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow">The team</p>
+        <h2>Four members, four modules</h2>
+        <div class="team-grid">
+          <article class="member">
+            <div class="avatar" aria-hidden="true">R</div>
+            <h3>Rehan</h3>
+            <span class="role">Member 1 · Lead — Core UI &amp; History</span>
+            <p>Shared state, application shell, UI helpers, main loop and booking history.</p>
+            <code class="files">main.cpp · app_ui.h · history.cpp</code>
+          </article>
+          <article class="member">
+            <div class="avatar" aria-hidden="true">A</div>
+            <h3>Abbas</h3>
+            <span class="role">Member 2 — Auth &amp; File I/O</span>
+            <p>Passenger registration and login, password hashing and file persistence.</p>
+            <code class="files">auth.cpp · passengers.txt</code>
+          </article>
+          <article class="member">
+            <div class="avatar" aria-hidden="true">D</div>
+            <h3>Dar</h3>
+            <span class="role">Member 3 — Routes &amp; Seat Map</span>
+            <p>Route listing, fare details and the interactive 40-seat map.</p>
+            <code class="files">seatmap.cpp · routes.txt · seats.txt</code>
+          </article>
+          <article class="member">
+            <div class="avatar" aria-hidden="true">F</div>
+            <h3>Farwa</h3>
+            <span class="role">Member 4 — Ticket &amp; Admin</span>
+            <p>Ticket generation, admin controls and booking management.</p>
+            <code class="files">admin_ticket.cpp · bookings.txt</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/metro_logo.png" alt="" width="28" height="28" />
+        <span>Metro Bus Seat Reservation System</span>
+      </div>
+      <p>CS111L Programming Fundamentals Lab · Built with C++14 &amp; SFML 2.x</p>
+      <a href="https://github.com/4bbas7212/Metro-Bus-Seat-Reservation-System-SFML" target="_blank" rel="noopener">Source code on GitHub ↗</a>
+    </div>
+  </footer>
+
+</body>
+</html>
